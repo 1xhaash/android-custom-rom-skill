@@ -26,6 +26,12 @@ Pick one (optionally rank). Unsure → A.
 - Google apps wanted, or de-Googled ROM? Any ROM preference? (ROM path only)
 - Root reason (ad-block, backup, call recording, automation…) — warn: unlocked bootloader/root may break banking apps, Google Wallet, some games, some messaging apps.
 
+## After the research — ROM choice (Phase 1)
+If 2+ ROMs are viable: show the comparison table (`references/rom-comparison.md`) — features, pros, cons/known bugs, status, GApps — mark your recommendation ⭐, and ask **"Which one? Reply with the number (or ask for details about any)."**
+- Wants details on one → answer briefly, then ask again.
+- Unsure → recommend one + yes/no.
+- Only after the user chooses → build the Phase 2 plan for that ROM.
+
 ## "I don't know / unsure" handling
 - Give a concrete recommendation + a yes/no question. Example: "مش متأكد؟ أنصح بـ LineageOS الرسمي (أخف وأثبت). نمشي بيه؟"
 - Don't dump all options again; two choices max when the user is unsure.

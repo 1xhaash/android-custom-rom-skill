@@ -25,6 +25,10 @@ Record results in a table: component | chosen | version/Android | source URL | S
 - Stock firmware for rollback + flashing tool (fastboot / Odin / SP Flash Tool...).
 - PC tools: latest Android platform-tools (adb/fastboot), OEM USB drivers (Windows).
 
+## Compare ROMs for the user (`references/rom-comparison.md`)
+For each viable candidate record: Android version, latest build date, status (maintained/EOL), GApps (built-in / separate / vanilla), style & feature level (AOSP-like / Pixel-like / heavy customisation / de-Googled), 2–3 pros, 2–3 cons/known bugs (from the thread), maintainer (team vs solo), update cadence, recovery, wipe needed vs in-place update, source link.
+Keep 2–5 candidates max; mark the one matching the user's priority as recommended ⭐.
+
 ## Validate
 - Sources: official ROM wiki/site/GitHub, XDA thread, OEM site. Avoid random Telegram files and "modded" ROMs with no public thread.
 - SHA-256 when published; sane file sizes.

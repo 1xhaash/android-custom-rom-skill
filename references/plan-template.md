@@ -1,5 +1,6 @@
 # Plan template (Phase 2)
 
+Use the ROM the user chose from the Phase 1 comparison table (`references/rom-comparison.md`); if they haven't chosen, go back to that comparison first.
 Keep the message scannable: **options table → recommended option details → risks → disclaimer → one question.** Don't paste the full checklists.
 
 ## 1) Options table

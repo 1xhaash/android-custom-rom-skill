@@ -15,6 +15,7 @@ Help a user replace or update their phone's OS with a custom ROM — and root it
 - **Never guess.** Codename, model variant, A/B layout, firmware, GApps arch/version, anti-rollback state — confirm from the device (`adb`) or the user.
 - **Backup before anything destructive.** No unlock/wipe until a backup is made and verified (Phase 3). Keep the backup on PC/external, never only on the phone.
 - **Official sources first** (ROM wiki/site/GitHub releases, XDA device thread, OEM firmware page). Avoid random files/mirrors; compare SHA-256 when published.
+- **Let the user pick the ROM.** When 2+ ROMs are viable, present a comparison table with each ROM's features, pros and cons (`references/rom-comparison.md`), mark your recommendation ⭐, and let the user choose — never decide silently.
 - **Be honest about risks** — always show the risk disclosure (`references/risks.md`, tailored to the device). Never promise banking apps, Google Wallet or WhatsApp will keep working.
 - **Disclaimer first.** Before approval, show the disclaimer from `references/disclaimer.md` (in the user's language) and get an explicit acknowledgment ("YES, I understand and accept"). No acknowledgment → stop.
 - **Keep the stock images.** Before flashing, save the **original ROM (stock firmware)** and the **original recovery/boot images** (download the exact matching stock firmware, and dump the current boot/recovery partitions if already unlocked/rooted) — stored on the PC with SHA-256. No original recovery/firmware copy → the rollback plan is incomplete; don't proceed without it.
@@ -44,14 +45,14 @@ Record answers as **User Constraints**.
 
 ## Phase 1 — Research (agent, before approval)
 Follow `references/research-checklist.md`. Use web tools.
-Reply **compactly**: ≤ 12 lines of summary + one small table (ROM candidates: version, Android, date, source). Cite links; state unknowns explicitly.
+Reply **compactly**: ≤ 12 lines of summary + one comparison table. Cite links; state unknowns explicitly.
 If the device is already on a custom ROM, include: is its branch still maintained or EOL, the upgrade path (wipe needed or not), and the latest build.
-Pick **one recommended ROM** matching the priority (A → stable/light maintained; B → newest Android; C → feature-rich) + 1–2 alternates with one-line reasons. If no good ROM exists for the device — say so and stop.
+**ROM choice:** when 2+ ROMs are viable, show the comparison table from `references/rom-comparison.md` (ROM · Android · latest build · status · GApps · style/features · pros · cons/known bugs), mark the one matching the priority ⭐ with a one-line reason (A → stable/light maintained; B → newest Android; C → feature-rich), and ask the user to pick a number or ask for details. If the user is unsure → recommend one + yes/no. If no good ROM exists for the device — say so and stop.
 **Root-only requests: verify root requirements exist first** (`references/root-playbook.md`): bootloader already unlocked or unlockable on this exact model/region; a root solution supported for this device + Android version (Magisk needs matching stock `boot.img`; KernelSU/APatch need a compatible kernel); matching stock firmware/`boot.img` obtainable; PC + adb/fastboot; a way back. If any piece is missing (e.g. Huawei/Honor with no unlock), say root isn't possible here and stop.
 Read `references/risks.md` and note device-specific risks.
 
 ## Phase 2 — Present Plan + Risks, request approval
-Use `references/plan-template.md`. Keep it scannable:
+Use `references/plan-template.md` for the ROM the user chose in Phase 1 (if they haven't chosen yet, go back to the comparison first). Keep it scannable:
 - **Options table**: 2–3 options (result | wipe data? | effort | risk) with the recommended one marked ⭐.
 - Recommended option in detail: downloads table (file, size, source link), numbered steps (≤ 10), what stays / what gets erased, estimated time, rollback plan.
 - **Risk disclosure** from `references/risks.md`, device-specific first (e.g. Samsung Knox, Xiaomi wait, anti-rollback, Play Integrity).
