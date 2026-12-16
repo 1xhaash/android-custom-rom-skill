@@ -1,6 +1,6 @@
 ---
 name: Android Custom ROM & Root
-description: Guide a user through installing a custom/modded ROM (and optionally root) on any Android phone: asks priority questions (lighter vs newest Android vs features), researches device codename/ROM/recovery/GApps/root, builds a plan with risks for approval, backs up everything, unlocks the bootloader, flashes, optionally roots, then restores the backup. Matches requests like "custom ROM", "flash ROM", "root my phone", "Magisk", "bootloader unlock", and Arabic ones like "روم معدل", "روت", "فك البوت لودر", "نسخة خفيفة".
+description: Guide a user through installing a custom/modded ROM (and optionally root) on any Android phone. Asks priority questions (lighter vs newest Android vs features), researches device codename/ROM/recovery/GApps/root, builds a plan with risks for approval, backs up everything, unlocks the bootloader, flashes, optionally roots, then restores the backup. Matches requests like "custom ROM", "flash ROM", "root my phone", "Magisk", "bootloader unlock", and Arabic ones like "روم معدل", "روت", "فك البوت لودر", "نسخة خفيفة".
 ---
 
 # Android Custom ROM & Root
