@@ -26,22 +26,18 @@ If the phone is connected with USB debugging, read the real state first (`refere
 If it's not connected, ask the user to connect it (or paste Settings → About phone).
 Use this state to adapt Phase 0: an already-modified phone gets different options (update / switch / clean re-flash / re-root / back to stock).
 
-## Phase 0 — Ask first (max 3 questions per message)
-Use `references/questions.md`. Two short rounds; never dump all questions at once.
+## Phase 0 — Ask first (one decision per message)
+Use `references/questions.md`. Never send a wall of questions, never ask conditional questions upfront, and never re-ask what Phase -1 or the conversation already answered.
 
-**Round 1 — the 2–3 decisions that shape everything:**
-1. **What result do you want?** Multiple choice, adapted to the Phase -1 state (fresh custom ROM / root only / both; or for an already-modified phone: keep as is / update to the newest build of the same ROM / switch or clean-flash another ROM / re-root / back to stock). Give a one-line recommendation. Root is always optional — never assume it.
-2. **If a ROM is involved — what matters most?** (A) lighter/faster/stable, (B) newest Android, (C) most features — pick one, optionally rank. If the user is unsure → recommend A.
-3. **Data:** keep data if the update path allows it, or is a clean wipe + restore fine? (only if both paths are realistic)
+1. **First question — what result do you want?** 3 clear options adapted to the Phase -1 state + "not sure — recommend one". Mark the recommended option ⭐ first with a one-line reason.
+   - Unmodified phone: install a custom ROM / root only / both.
+   - Already modified phone: update to the newest build of the same ROM / switch to another ROM / keep as is / back to stock. (Root already exists → don't offer root-only.)
+2. **Only after that answer — the next single question:**
+   - ROM path → priority: lighter/faster/stable (⭐ default) · newest Android · most features · not sure.
+   - Both paths realistic → data: keep it (if the update path allows) or clean wipe + restore.
+   - Root wanted & not rooted → why (ad-block, backup, call recording, automation…) + warn: unlocked bootloader/root may break banking apps, Google Wallet, some games, some messaging apps.
+3. **Round 2 — one short message with what's still missing:** confirm the detected codename if not read; PC/USB/ADB experience + is this the daily phone; what data matters most + where backups can go; GApps or de-Googled + any ROM preference (ROM path); OK with a wipe + bootloader unlock if not unlocked (OEM waits: Xiaomi ~168h, Samsung Knox trips permanently).
 Record answers as **User Constraints**.
-
-**Round 2 — only what's still needed:**
-- confirm detected device/codename (or exact model from Settings → About phone + current Android/ROM + region/variant)
-- PC + USB cable + ADB/fastboot experience? Is this your daily phone?
-- what data matters most (WhatsApp, photos, contacts…) and where backups can go (PC / external / cloud)
-- Google apps wanted or de-Googled ROM? Any ROM preference? (ROM path only)
-- root reason (ad-block, backup, call recording, automation…) — warn: unlocked bootloader/root may break banking apps, Google Wallet, some games and messaging apps
-- OK with a full wipe + bootloader unlock (if not already unlocked; OEM waits e.g. Xiaomi 168h; Samsung trips Knox)?
 
 ## Phase 1 — Research (agent, before approval)
 Follow `references/research-checklist.md`. Use web tools.
@@ -93,7 +89,8 @@ Follow `references/root-playbook.md`: Magisk (patch the ROM's `boot.img`, `fastb
 - Hard brick/anti-rollback: explain the limits honestly. Bootloader stays unlocked; relock only after full stock restore.
 
 ## Communication
-- User's language; short messages (a wall of text is a failure); one decision per message where possible.
+- User's language; short messages (a wall of text is a failure); **one decision per message**.
+- Questions: multiple-choice (use the environment's question tool when available), ⭐ recommended option first + short reason, max 3 options + an "unsure — recommend one" escape; one line of context before the question; plain words.
 - Use a table for comparisons, numbered steps for procedures; mark the recommended choice ⭐ and say why in one line.
 - Whenever the user is unsure → give a recommendation and ask for a simple yes/no.
 - Explicit confirmations before destructive steps; never run irreversible steps unattended.
