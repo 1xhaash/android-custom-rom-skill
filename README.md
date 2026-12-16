@@ -14,7 +14,7 @@ references/root-playbook.md       Magisk / KernelSU / APatch
 ```
 
 ## Workflow at a glance
-1. **Ask first** — priority (lighter vs newest Android vs features), root or not, phone model, PC/tools, what data matters.
+1. **Ask first** — what to do (custom ROM / root only / both), priority (lighter vs newest Android vs features), phone model, PC/tools, what data matters. Root is optional; root-only requests get a requirements check (unlockable bootloader, supported solution, matching boot.img, tools) before any plan.
 2. **Research** — codename, ROMs, recovery, GApps, root method, unlock method, stock firmware, anti-rollback, known bugs.
 3. **Plan + Risks → approval** — everything to download/do, what gets wiped, risks, rollback; wait for explicit yes.
 4. **Backup (mandatory)** — internal storage + WhatsApp + contacts + app list + authenticator plan; verify the backup.

@@ -18,19 +18,21 @@ Help a user replace their phone's OS with a custom ROM — and root it only if t
 
 ## Phase 0 — Ask first (wait for answers)
 Ask in the user's language, before any searching:
-1. **Top priority:** (A) lighter/faster/stable daily driver, (B) newest Android version, or (C) most features/customization. Ask them to pick one and optionally rank the rest.
-2. **Root?** Yes/no and why (ad-block, backup, call recording, automation...). Warn now: unlocked bootloader/root may break banking apps, Google Wallet and some games.
-3. **Exact phone** — Settings → About phone (model number like `SM-G991B`, `Redmi Note 8`), current Android/ROM, region/variant, latest OEM updates installed?
-4. **Tools** — PC available (Windows/Linux/mac)? USB cable? Ever used ADB/fastboot? Is this the daily phone?
-5. **What data matters most** (WhatsApp, photos, contacts...) and where backups can go (PC, external drive, cloud).
-6. **Google apps** — GApps wanted, or de-Googled ROM? Any ROM preference?
-7. **OK with a full wipe + bootloader unlock** (may include vendor wait times like Xiaomi 168h; Samsung trips Knox permanently)?
+1. **What do you want to do?** (a) install a custom ROM, (b) root only, or (c) both. Root is always optional — never assume it.
+2. **If installing a ROM — top priority:** (A) lighter/faster/stable daily driver, (B) newest Android version, or (C) most features/customization. Ask them to pick one and optionally rank the rest.
+3. **If root — why?** (ad-block, backup, call recording, automation...). Warn now: unlocked bootloader/root may break banking apps, Google Wallet and some games.
+4. **Exact phone** — Settings → About phone (model number like `SM-G991B`, `Redmi Note 8`), current Android/ROM, region/variant, latest OEM updates installed?
+5. **Tools** — PC available (Windows/Linux/mac)? USB cable? Ever used ADB/fastboot? Is this the daily phone?
+6. **What data matters most** (WhatsApp, photos, contacts...) and where backups can go (PC, external drive, cloud).
+7. **Google apps** — GApps wanted, or de-Googled ROM? Any ROM preference? (custom-ROM path only)
+8. **OK with a full wipe + bootloader unlock** (may include vendor wait times like Xiaomi 168h; Samsung trips Knox permanently)?
 Record as **User Constraints** and refer to it throughout.
 
 ## Phase 1 — Research (agent, before approval)
 Use web tools and `references/research-checklist.md`. Produce a short table: device/codename, ROM candidates (version, Android, date, source), recovery, GApps, root method, unlock method, stock firmware for rollback, known bugs, anti-rollback warning.
 Pick **one recommended ROM** matching the priority (A → stable/light maintained; B → newest Android; C → feature-rich), plus 1–2 alternates with reasons.
 If the device has no good community ROM, say so and stop.
+**Root-only requests: verify root requirements exist first** (checklist in `references/root-playbook.md`): bootloader already unlocked or unlockable on this exact model/region (wait time, tool); a root solution supported for this device + Android version (Magisk needs matching stock `boot.img`; KernelSU/APatch need a compatible kernel); the matching stock firmware/`boot.img` is obtainable; PC + adb/fastboot + drivers; and a way back (stock boot to re-flash). If any piece is missing (e.g. Huawei/Honor with no unlock), tell the user root isn't possible/feasible on this device and stop — do not plan around it.
 Read `references/risks.md` and note device-specific risks.
 
 ## Phase 2 — Present Plan + Risks, request approval
@@ -54,9 +56,9 @@ Follow `references/backup-playbook.md`. Minimum:
 Follow `references/unlock-bootloader.md` + OEM procedure: Developer options → USB debugging (+ OEM unlocking), account binding/wait if required, wipe happens, remove SD card. After unlock verify state; never relock with custom ROM/root present.
 
 ## Phase 5 — Download & verify
-Latest platform-tools (adb/fastboot), OEM USB drivers (Windows), ROM zip, recovery image, GApps (matching Android version + arch), optional root files, stock firmware. Verify codename match, SHA-256 if published, sane sizes; keep everything in one PC folder.
+Latest platform-tools (adb/fastboot), OEM USB drivers (Windows), ROM zip, recovery image, GApps (matching Android version + arch), optional root files, stock firmware. **Root-only:** stock firmware/`boot.img` + Magisk app only — no ROM/recovery/GApps. Verify codename match, SHA-256 if published, sane sizes; keep everything in one PC folder.
 
-## Phase 6 — Flash ROM
+## Phase 6 — Flash ROM (skip for root-only)
 The ROM's own install instructions always win; generic outline in `references/flashing-playbook.md`:
 recovery → format data (not just wipe) → sideload ROM → (GApps) → reboot → wait 10–20 min for first boot.
 Stop and report on recovery errors, wrong device, or bootloop > 20 min → rollback.

@@ -1,6 +1,15 @@
 # Root playbook
 
-Prereq: bootloader unlocked and custom ROM already booted.
+Prereq: bootloader unlocked (stock ROM booted for root-only, custom ROM booted otherwise).
+
+## Root-only (stock ROM) — verify requirements first
+Before promising root, confirm:
+- **Bootloader:** already unlocked, or the OEM allows unlocking for this exact model/region (tool + wait time, e.g. Xiaomi 168 h). If it can't be unlocked (Huawei/Honor, some carrier models) → root isn't possible; tell the user and stop.
+- **Solution supported:** Magisk works on this Android version (needs matching stock `boot.img`); KernelSU/APatch only if a compatible kernel/boot image exists for this device+firmware. Check the device's XDA/community thread.
+- **Matching stock firmware / `boot.img` obtainable** — the patched boot must match the exact installed build, and stock boot is also the way back.
+- **PC + adb/fastboot + USB drivers**, USB cable, phone charged (>50%).
+- **Backup** (unlock wipes everything) + rollback: stock `boot.img` to re-flash if bootloop/OTA.
+If all good: unlock (if needed) → skip the ROM phase → patch boot → `fastboot flash boot` → reboot → verify root → restore data.
 
 ## Magisk (most common)
 1. Download the **official Magisk app** (GitHub: topjohnwu/Magisk releases) — no mirrors.
