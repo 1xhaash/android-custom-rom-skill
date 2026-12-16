@@ -1,6 +1,7 @@
 # Risks — show before approval
 
 Use these bullets (adapted to the device) when asking for approval. Be honest; never sell the idea.
+Show the **disclaimer + acknowledgment** (`references/disclaimer.md`) together with these risks.
 
 ## Custom ROM
 - **Data wipe** — bootloader unlock usually erases all data, internal storage, and possibly eSIM. Back up first.

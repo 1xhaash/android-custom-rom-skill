@@ -6,11 +6,12 @@ An English OpenCode / Agent-Skills package that walks an AI agent through helpin
 ```
 SKILL.md                          main workflow (phases + hard rules)
 references/research-checklist.md  what the agent researches per device
+references/disclaimer.md           disclaimer + required user acknowledgment
 references/risks.md               honest risk disclosure to show the user
-references/backup-playbook.md     full backup + restore steps
+references/backup-playbook.md     full backup + original ROM/recovery backup + restore
 references/unlock-bootloader.md   OEM bootloader-unlock notes
-references/flashing-playbook.md   generic flash steps + gotchas
-references/root-playbook.md       Magisk / KernelSU / APatch
+references/flashing-playbook.md   generic flash steps + pre-flight + troubleshooting
+references/root-playbook.md       Magisk / KernelSU / APatch + root-only requirements
 ```
 
 ## Workflow at a glance

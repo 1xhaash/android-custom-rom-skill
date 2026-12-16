@@ -2,6 +2,14 @@
 
 Tools: Android platform-tools (adb/fastboot), OEM drivers, all ROM files in one PC folder.
 
+## 0) Pre-flight checklist (before any flash)
+- Battery ≥ 50%, good USB cable directly into the PC (no hub), PC sleep disabled.
+- `adb devices` / `fastboot devices` shows the expected serial; phone unlocked; "Allow USB debugging" accepted.
+- Backup verified; **original stock ROM + original recovery/boot image** saved on the PC (see backup-playbook §3.5).
+- ROM/recovery/GApps files match the codename + Android version + arch; SHA-256 checked when published.
+- Know the screen-lock PIN (some tools ask after unlock); remove SD card; know the Google account credentials on the device (FRP prompt after wipe).
+- Read the ROM's install page once more; don't mix instructions from different ROMs.
+
 ## 1) Prep
 - `adb devices` shows `device`; `adb reboot bootloader`; `fastboot devices` shows the serial.
 - Verify each file matches the device codename.
@@ -19,10 +27,18 @@ Tools: Android platform-tools (adb/fastboot), OEM drivers, all ROM files in one 
 - Calls/SMS/data, Wi-Fi, Bluetooth, camera, sensors, speakers, gallery, Play Store, storage.
 - Then root (only if approved) and restore backup.
 
-## 5) Gotchas
-- "Failed to mount /data" → format data again.
-- Wrong device/codename → stop.
-- Bootloop with correct files → format data; if it persists → rollback (stock firmware).
+## 5) Gotchas / quick troubleshooting
+| Symptom | Try first |
+|---|---|
+| Recovery: "Failed to mount /data" | Format data again (not just wipe) |
+| Sideload fails / device not found in recovery | Reinstall OEM USB driver, try another cable/port; re-enter sideload mode |
+| "Can't install this package over newer build" / signature error | Wrong ROM/firmware base; flash required firmware per ROM instructions |
+| Bootloop > 20 min after correct files | Boot recovery → format data; if still stuck → flash stock firmware |
+| No signal / no calls after flash | Check APN/SIM; flash ROM-required firmware; search device thread known issue |
+| Camera/sensors broken | Known ROM bug — check thread / update / report |
+| Wrong device/codename detected | Stop, do not flash |
+| Anti-rollback device + older stock firmware | Never flash it — can hard-brick |
+
 - Never flash another device's firmware; on anti-rollback devices never flash older stock firmware.
 - Don't relock the bootloader until full stock restore.
 - Root: see `root-playbook.md`.

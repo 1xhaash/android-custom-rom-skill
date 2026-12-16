@@ -17,6 +17,7 @@ Record results in a table: component | chosen | version/Android | source URL | S
 - Note maintainer activity (last release date), ROM recovery, GApps requirement, firmware requirements, clean-flash notes.
 
 ## Files to locate
+- **Original stock firmware** matching the phone's current build (OEM site/doc source + SHA-256) — for rollback and for the original boot/recovery images.
 - ROM zip (link + checksum if published).
 - Recovery image (per ROM/device; sometimes inside the zip or boot/vendor_boot/recovery).
 - GApps matching Android version + device arch (`arm64` for modern phones; MindTheGapps / NikGapps) — not needed for de-Googled.

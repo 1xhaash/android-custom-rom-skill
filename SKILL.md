@@ -14,6 +14,8 @@ Help a user replace their phone's OS with a custom ROM — and root it only if t
 - **Backup before anything destructive.** No unlock/wipe until a backup is made and verified (Phase 3). Keep the backup on PC/external, never only on the phone.
 - **Official sources first** (ROM wiki/site/GitHub releases, XDA device thread, OEM firmware page). Avoid random files/mirrors; compare SHA-256 when published.
 - **Be honest about risks** — always show the risk disclosure (`references/risks.md`, tailored to the device). Never promise banking apps, Google Wallet or WhatsApp will keep working.
+- **Disclaimer first.** Before approval, show the disclaimer from `references/disclaimer.md` (in the user's language) and get an explicit acknowledgment ("YES, I understand and accept"). No acknowledgment → stop.
+- **Keep the stock images.** Before flashing, save the **original ROM (stock firmware)** and the **original recovery/boot images** (download the exact matching stock firmware, and dump the current boot/recovery partitions if already unlocked/rooted) — stored on the PC with SHA-256. No original recovery/firmware copy → the rollback plan is incomplete; don't proceed without it.
 - **One step at a time.** Pause and confirm after each phase. If something fails, stop and use the rollback plan; don't improvise flashes.
 
 ## Phase 0 — Ask first (wait for answers)
@@ -29,7 +31,7 @@ Ask in the user's language, before any searching:
 Record as **User Constraints** and refer to it throughout.
 
 ## Phase 1 — Research (agent, before approval)
-Use web tools and `references/research-checklist.md`. Produce a short table: device/codename, ROM candidates (version, Android, date, source), recovery, GApps, root method, unlock method, stock firmware for rollback, known bugs, anti-rollback warning.
+Use web tools and `references/research-checklist.md`. Produce a short table: device/codename, **current stock build + exact matching stock firmware link**, ROM candidates (version, Android, date, source), recovery, GApps, root method, unlock method, stock firmware for rollback, known bugs, anti-rollback warning.
 Pick **one recommended ROM** matching the priority (A → stable/light maintained; B → newest Android; C → feature-rich), plus 1–2 alternates with reasons.
 If the device has no good community ROM, say so and stop.
 **Root-only requests: verify root requirements exist first** (checklist in `references/root-playbook.md`): bootloader already unlocked or unlockable on this exact model/region (wait time, tool); a root solution supported for this device + Android version (Magisk needs matching stock `boot.img`; KernelSU/APatch need a compatible kernel); the matching stock firmware/`boot.img` is obtainable; PC + adb/fastboot + drivers; and a way back (stock boot to re-flash). If any piece is missing (e.g. Huawei/Honor with no unlock), tell the user root isn't possible/feasible on this device and stop — do not plan around it.
@@ -41,6 +43,7 @@ Show in the user's language:
 - Step-by-step outline (backup → unlock → flash → optional root → restore).
 - What will be erased (everything; eSIM warning; remove SD card).
 - **Risk disclosure** from `references/risks.md`, tailored to the device (e.g. Samsung Knox, Xiaomi wait, anti-rollback).
+- **The disclaimer** from `references/disclaimer.md` (translated) and an explicit acknowledgment.
 - Rollback plan (stock firmware link).
 - Estimated time and every permission you need (downloads, wipe, bootloader unlock, flashing, root).
 Then ask **"Approve the plan?"** and wait for an explicit yes. Any change restarts this phase.
@@ -50,6 +53,7 @@ Follow `references/backup-playbook.md`. Minimum:
 - Copy internal storage to PC (MTP or `adb pull /sdcard`), check counts/sizes, keep a second copy.
 - App-level: contacts (.vcf), WhatsApp (chat backup → copy `Android/media/com.whatsapp/WhatsApp/{Databases,Media}`; verify newest `msgstore.db.crypt14`), SMS/call log if wanted, notes, browser sync, authenticator tokens (plan re-enroll), app list (`adb shell pm list packages -3 > apps.txt`).
 - If already rooted: full app+data backup (Swift/Neo Backup); EFS/modem only with a documented device procedure.
+- **Stock ROM + stock recovery/boot backup (before flashing):** download the exact matching **stock firmware** package; if the phone is unlocked/rooted, also dump the current `boot` / `recovery` (or `init_boot` / `vendor_boot`) partitions (`dd` from `/dev/block/by-name/...`) to the PC backup folder — with SHA-256 + build info recorded. Details in `references/backup-playbook.md`.
 - Verify the backup (open samples, compare sizes/counts) and state "backup verified" before continuing.
 
 ## Phase 4 — Unlock bootloader
@@ -59,6 +63,7 @@ Follow `references/unlock-bootloader.md` + OEM procedure: Developer options → 
 Latest platform-tools (adb/fastboot), OEM USB drivers (Windows), ROM zip, recovery image, GApps (matching Android version + arch), optional root files, stock firmware. **Root-only:** stock firmware/`boot.img` + Magisk app only — no ROM/recovery/GApps. Verify codename match, SHA-256 if published, sane sizes; keep everything in one PC folder.
 
 ## Phase 6 — Flash ROM (skip for root-only)
+**Pre-flight before flashing:** battery ≥ 50%, good USB cable straight to the PC (no hub), PC sleep off, phone unlocked, `adb`/`fastboot` sees the right serial, backup verified, stock firmware ready, ROM/GApps/recovery files match the codename.
 The ROM's own install instructions always win; generic outline in `references/flashing-playbook.md`:
 recovery → format data (not just wipe) → sideload ROM → (GApps) → reboot → wait 10–20 min for first boot.
 Stop and report on recovery errors, wrong device, or bootloop > 20 min → rollback.
@@ -69,6 +74,7 @@ Follow `references/root-playbook.md`: Magisk (patch the ROM's `boot.img`, `fastb
 ## Phase 8 — Restore & verify
 - Copy storage back (MTP or `adb push --sync`); install apps + re-sign in; restore WhatsApp (install official → verify number → restore local backup; uninstalling WhatsApp deletes `Android/media/com.whatsapp`) and contacts (.vcf) if needed; gallery scan (reboot or rescan).
 - Checks: calls/SMS/data, Wi-Fi, Bluetooth, camera, sensors, gallery, Play Store, free storage. Report results.
+- Write a short **flash record** (ROM/version, recovery, GApps, root method, file SHA-256, date) so future updates/rollbacks and troubleshooting are easy. Never upload the user's backups anywhere.
 
 ## Phase 9 — Rollback / unbrick (kept ready from Phase 1)
 - Bootloop/soft brick: recovery → format data / reflash ROM. No recovery: flash stock firmware with the documented tool (fastboot/Odin/etc.).
