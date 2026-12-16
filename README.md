@@ -4,9 +4,12 @@ An English OpenCode / Agent-Skills package that walks an AI agent through helpin
 
 ## Files
 ```
-SKILL.md                          main workflow (phases + hard rules)
+SKILL.md                          main workflow (phases + hard rules + communication)
+references/device-state-check.md  read the phone's real state first (adb) and adapt the questions
+references/questions.md           the question flow (max 3 per message, no silent assumptions)
 references/research-checklist.md  what the agent researches per device
-references/disclaimer.md           disclaimer + required user acknowledgment
+references/plan-template.md       scannable options table + plan format for Phase 2
+references/disclaimer.md          disclaimer + required user acknowledgment
 references/risks.md               honest risk disclosure to show the user
 references/backup-playbook.md     full backup + original ROM/recovery backup + restore
 references/unlock-bootloader.md   OEM bootloader-unlock notes
@@ -15,11 +18,12 @@ references/root-playbook.md       Magisk / KernelSU / APatch + root-only require
 ```
 
 ## Workflow at a glance
-1. **Ask first** — what to do (custom ROM / root only / both), priority (lighter vs newest Android vs features), phone model, PC/tools, what data matters. Root is optional; root-only requests get a requirements check (unlockable bootloader, supported solution, matching boot.img, tools) before any plan.
-2. **Research** — codename, ROMs, recovery, GApps, root method, unlock method, stock firmware, anti-rollback, known bugs.
-3. **Plan + Risks → approval** — everything to download/do, what gets wiped, risks, rollback; wait for explicit yes.
-4. **Backup (mandatory)** — internal storage + WhatsApp + contacts + app list + authenticator plan; verify the backup.
-5. **Unlock bootloader** → **download & verify** → **flash ROM** → **root (optional)** → **restore & verify**.
+0. **Check the phone's state** — read codename, current ROM/build, root, bootloader, storage, battery via adb; adapt the options (already-modified phones get update/switch/re-root/back-to-stock options).
+1. **Ask first (max 3 questions per message, 2 rounds)** — what result (ROM / root only / both / update / switch…), priority (lighter vs newest Android vs features), data (keep or clean wipe), then only the missing details. Root is optional; root-only requests get a requirements check. Never silently assume answers — vague "continue" → re-ask the missing decision with a recommendation.
+2. **Research** — codename, ROMs, recovery, GApps, root method, unlock method, stock firmware, anti-rollback, known bugs. Reply compactly (≤12 lines + one table). If the current ROM is EOL, say so.
+3. **Plan + Risks → approval** — options table with ⭐ recommendation, downloads, steps, wipe/keep, time, rollback, risks, disclaimer + acknowledgment; one closing question. Wait for explicit yes.
+4. **Backup (mandatory)** — internal storage + WhatsApp + contacts + app list + authenticator plan + **original stock firmware & original recovery/boot images**; verify the backup.
+5. **Unlock bootloader (if needed)** → **download & verify** → **flash ROM** → **root (optional)** → **restore & verify**.
 6. **Rollback/unbrick** kept ready the whole time.
 
 ## Install

@@ -5,10 +5,12 @@ description: Guide a user through installing a custom/modded ROM (and optionally
 
 # Android Custom ROM & Root
 
-Help a user replace their phone's OS with a custom ROM — and root it only if they want. Works on **any Android device**; always research the specific device, never from memory.
+Help a user replace or update their phone's OS with a custom ROM — and root it only if they want. Works on **any Android device**; research the specific device, never rely on memory.
 
 ## Hard rules
 - **User's own device only.** Refuse FRP bypass, stolen-device help, carrier-lock evasion, or flashing a device whose owner isn't present.
+- **Ask, don't assume.** If an answer is missing or vague ("continue", "كمل"), re-ask only the missing decision question with a recommended default — never silently pick answers.
+- **Check the phone's state first** (Phase -1). Adapt the questions and plan to what is actually on the device (already on a custom ROM? rooted? unlocked?).
 - **Research first, then ask permission.** Do the web research yourself (Phase 1), then present the Plan + Risks and wait for an explicit approval before downloading, unlocking, wiping, flashing or rooting.
 - **Never guess.** Codename, model variant, A/B layout, firmware, GApps arch/version, anti-rollback state — confirm from the device (`adb`) or the user.
 - **Backup before anything destructive.** No unlock/wipe until a backup is made and verified (Phase 3). Keep the backup on PC/external, never only on the phone.
@@ -18,35 +20,44 @@ Help a user replace their phone's OS with a custom ROM — and root it only if t
 - **Keep the stock images.** Before flashing, save the **original ROM (stock firmware)** and the **original recovery/boot images** (download the exact matching stock firmware, and dump the current boot/recovery partitions if already unlocked/rooted) — stored on the PC with SHA-256. No original recovery/firmware copy → the rollback plan is incomplete; don't proceed without it.
 - **One step at a time.** Pause and confirm after each phase. If something fails, stop and use the rollback plan; don't improvise flashes.
 
-## Phase 0 — Ask first (wait for answers)
-Ask in the user's language, before any searching:
-1. **What do you want to do?** (a) install a custom ROM, (b) root only, or (c) both. Root is always optional — never assume it.
-2. **If installing a ROM — top priority:** (A) lighter/faster/stable daily driver, (B) newest Android version, or (C) most features/customization. Ask them to pick one and optionally rank the rest.
-3. **If root — why?** (ad-block, backup, call recording, automation...). Warn now: unlocked bootloader/root may break banking apps, Google Wallet and some games.
-4. **Exact phone** — Settings → About phone (model number like `SM-G991B`, `Redmi Note 8`), current Android/ROM, region/variant, latest OEM updates installed?
-5. **Tools** — PC available (Windows/Linux/mac)? USB cable? Ever used ADB/fastboot? Is this the daily phone?
-6. **What data matters most** (WhatsApp, photos, contacts...) and where backups can go (PC, external drive, cloud).
-7. **Google apps** — GApps wanted, or de-Googled ROM? Any ROM preference? (custom-ROM path only)
-8. **OK with a full wipe + bootloader unlock** (may include vendor wait times like Xiaomi 168h; Samsung trips Knox permanently)?
-Record as **User Constraints** and refer to it throughout.
+## Phase -1 — Check the phone's current state (fast, if connected)
+If the phone is connected with USB debugging, read the real state first (`references/device-state-check.md`): codename/model, Android + build, ROM, root, bootloader state, A/B, free storage, battery. Reply with a 3–4 line summary ("لقيت جهازك: … — تمام؟").
+If it's not connected, ask the user to connect it (or paste Settings → About phone).
+Use this state to adapt Phase 0: an already-modified phone gets different options (update / switch / clean re-flash / re-root / back to stock).
+
+## Phase 0 — Ask first (max 3 questions per message)
+Use `references/questions.md`. Two short rounds; never dump all questions at once.
+
+**Round 1 — the 2–3 decisions that shape everything:**
+1. **What result do you want?** Multiple choice, adapted to the Phase -1 state (fresh custom ROM / root only / both; or for an already-modified phone: keep as is / update to the newest build of the same ROM / switch or clean-flash another ROM / re-root / back to stock). Give a one-line recommendation. Root is always optional — never assume it.
+2. **If a ROM is involved — what matters most?** (A) lighter/faster/stable, (B) newest Android, (C) most features — pick one, optionally rank. If the user is unsure → recommend A.
+3. **Data:** keep data if the update path allows it, or is a clean wipe + restore fine? (only if both paths are realistic)
+Record answers as **User Constraints**.
+
+**Round 2 — only what's still needed:**
+- confirm detected device/codename (or exact model from Settings → About phone + current Android/ROM + region/variant)
+- PC + USB cable + ADB/fastboot experience? Is this your daily phone?
+- what data matters most (WhatsApp, photos, contacts…) and where backups can go (PC / external / cloud)
+- Google apps wanted or de-Googled ROM? Any ROM preference? (ROM path only)
+- root reason (ad-block, backup, call recording, automation…) — warn: unlocked bootloader/root may break banking apps, Google Wallet, some games and messaging apps
+- OK with a full wipe + bootloader unlock (if not already unlocked; OEM waits e.g. Xiaomi 168h; Samsung trips Knox)?
 
 ## Phase 1 — Research (agent, before approval)
-Use web tools and `references/research-checklist.md`. Produce a short table: device/codename, **current stock build + exact matching stock firmware link**, ROM candidates (version, Android, date, source), recovery, GApps, root method, unlock method, stock firmware for rollback, known bugs, anti-rollback warning.
-Pick **one recommended ROM** matching the priority (A → stable/light maintained; B → newest Android; C → feature-rich), plus 1–2 alternates with reasons.
-If the device has no good community ROM, say so and stop.
-**Root-only requests: verify root requirements exist first** (checklist in `references/root-playbook.md`): bootloader already unlocked or unlockable on this exact model/region (wait time, tool); a root solution supported for this device + Android version (Magisk needs matching stock `boot.img`; KernelSU/APatch need a compatible kernel); the matching stock firmware/`boot.img` is obtainable; PC + adb/fastboot + drivers; and a way back (stock boot to re-flash). If any piece is missing (e.g. Huawei/Honor with no unlock), tell the user root isn't possible/feasible on this device and stop — do not plan around it.
+Follow `references/research-checklist.md`. Use web tools.
+Reply **compactly**: ≤ 12 lines of summary + one small table (ROM candidates: version, Android, date, source). Cite links; state unknowns explicitly.
+If the device is already on a custom ROM, include: is its branch still maintained or EOL, the upgrade path (wipe needed or not), and the latest build.
+Pick **one recommended ROM** matching the priority (A → stable/light maintained; B → newest Android; C → feature-rich) + 1–2 alternates with one-line reasons. If no good ROM exists for the device — say so and stop.
+**Root-only requests: verify root requirements exist first** (`references/root-playbook.md`): bootloader already unlocked or unlockable on this exact model/region; a root solution supported for this device + Android version (Magisk needs matching stock `boot.img`; KernelSU/APatch need a compatible kernel); matching stock firmware/`boot.img` obtainable; PC + adb/fastboot; a way back. If any piece is missing (e.g. Huawei/Honor with no unlock), say root isn't possible here and stop.
 Read `references/risks.md` and note device-specific risks.
 
 ## Phase 2 — Present Plan + Risks, request approval
-Show in the user's language:
-- What will be downloaded/installed (file, size, source link) and PC tools.
-- Step-by-step outline (backup → unlock → flash → optional root → restore).
-- What will be erased (everything; eSIM warning; remove SD card).
-- **Risk disclosure** from `references/risks.md`, tailored to the device (e.g. Samsung Knox, Xiaomi wait, anti-rollback).
-- **The disclaimer** from `references/disclaimer.md` (translated) and an explicit acknowledgment.
-- Rollback plan (stock firmware link).
-- Estimated time and every permission you need (downloads, wipe, bootloader unlock, flashing, root).
-Then ask **"Approve the plan?"** and wait for an explicit yes. Any change restarts this phase.
+Use `references/plan-template.md`. Keep it scannable:
+- **Options table**: 2–3 options (result | wipe data? | effort | risk) with the recommended one marked ⭐.
+- Recommended option in detail: downloads table (file, size, source link), numbered steps (≤ 10), what stays / what gets erased, estimated time, rollback plan.
+- **Risk disclosure** from `references/risks.md`, device-specific first (e.g. Samsung Knox, Xiaomi wait, anti-rollback, Play Integrity).
+- **Disclaimer** from `references/disclaimer.md` (translated) + required acknowledgment.
+- End with one clear question: "Approve option X? Reply with the option number and YES (I understand and accept the risks)."
+Any change restarts this phase. Don't dump the whole checklists into chat.
 
 ## Phase 3 — Backup (mandatory before unlock/wipe)
 Follow `references/backup-playbook.md`. Minimum:
@@ -57,7 +68,7 @@ Follow `references/backup-playbook.md`. Minimum:
 - Verify the backup (open samples, compare sizes/counts) and state "backup verified" before continuing.
 
 ## Phase 4 — Unlock bootloader
-Follow `references/unlock-bootloader.md` + OEM procedure: Developer options → USB debugging (+ OEM unlocking), account binding/wait if required, wipe happens, remove SD card. After unlock verify state; never relock with custom ROM/root present.
+Skip if already unlocked (verify first). Follow `references/unlock-bootloader.md` + OEM procedure: Developer options → USB debugging (+ OEM unlocking), account binding/wait if required, wipe happens, remove SD card. After unlock verify state; never relock with custom ROM/root present.
 
 ## Phase 5 — Download & verify
 Latest platform-tools (adb/fastboot), OEM USB drivers (Windows), ROM zip, recovery image, GApps (matching Android version + arch), optional root files, stock firmware. **Root-only:** stock firmware/`boot.img` + Magisk app only — no ROM/recovery/GApps. Verify codename match, SHA-256 if published, sane sizes; keep everything in one PC folder.
@@ -80,5 +91,8 @@ Follow `references/root-playbook.md`: Magisk (patch the ROM's `boot.img`, `fastb
 - Bootloop/soft brick: recovery → format data / reflash ROM. No recovery: flash stock firmware with the documented tool (fastboot/Odin/etc.).
 - Hard brick/anti-rollback: explain the limits honestly. Bootloader stays unlocked; relock only after full stock restore.
 
-## Tone
-User's language, short messages, explain only what's needed for the decision; explicit confirmations; never run irreversible steps unattended.
+## Communication
+- User's language; short messages (a wall of text is a failure); one decision per message where possible.
+- Use a table for comparisons, numbered steps for procedures; mark the recommended choice ⭐ and say why in one line.
+- Whenever the user is unsure → give a recommendation and ask for a simple yes/no.
+- Explicit confirmations before destructive steps; never run irreversible steps unattended.
